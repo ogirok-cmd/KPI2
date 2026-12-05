@@ -1,0 +1,53 @@
+erDiagram
+    User {
+        UUIDv7 user_id PK
+        string email UK
+        string password_hash
+        string full_name
+        timestamp created_at
+    }
+
+    Reader {
+        UUIDv7 reader_id PK
+        UUIDv7 user_id FK
+        string library_card_number UK
+        int max_active_reservations
+        boolean is_blocked
+    }
+
+    Book {
+        UUIDv7 book_id PK
+        string isbn UK
+        string title
+        int publication_year
+        int total_copies
+        int available_copies
+        string description
+    }
+
+    Author {
+        UUIDv7 author_id PK
+        string full_name
+        string country
+    }
+
+    Genre {
+        UUIDv7 genre_id PK
+        string name UK
+    }
+
+    Reservation {
+        UUIDv7 reservation_id PK
+        UUIDv7 reader_id FK
+        UUIDv7 book_id FK
+        string status
+        timestamp reserved_at
+        timestamp due_date
+        timestamp returned_at
+    }
+
+    User ||--o| Reader : "має профіль"
+    Book }|--|{ Author : "написана"
+    Book }|--|{ Genre : "належить до"
+    Reader ||--o{ Reservation : "оформлює"
+    Book ||--o{ Reservation : "резервується у"
