@@ -15,6 +15,13 @@ erDiagram
         boolean is_blocked
     }
 
+    Librarian {
+        UUIDv7 librarian_id PK
+        UUIDv7 user_id FK
+        string employee_code UK
+        string department
+    }
+
     Book {
         UUIDv7 book_id PK
         string isbn UK
@@ -40,6 +47,7 @@ erDiagram
         UUIDv7 reservation_id PK
         UUIDv7 reader_id FK
         UUIDv7 book_id FK
+        UUIDv7 librarian_id FK
         string status
         timestamp reserved_at
         timestamp due_date
@@ -47,7 +55,9 @@ erDiagram
     }
 
     User ||--o| Reader : "має профіль"
+    User ||--o| Librarian : "має профіль"
     Book }|--|{ Author : "написана"
     Book }|--|{ Genre : "належить до"
     Reader ||--o{ Reservation : "оформлює"
     Book ||--o{ Reservation : "резервується у"
+    Librarian |o--o{ Reservation : "обробляє"
