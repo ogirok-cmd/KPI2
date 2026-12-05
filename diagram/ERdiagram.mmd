@@ -56,8 +56,8 @@ erDiagram
 
     User ||--o| Reader : "має профіль"
     User ||--o| Librarian : "має профіль"
-    Book }|--|{ Author : "написана"
-    Book }|--|{ Genre : "належить до"
+    Book }|--o{ Author : "написана"
+    Book }|--o{ Genre : "належить до"
     Reader ||--o{ Reservation : "оформлює"
     Book ||--o{ Reservation : "резервується у"
     Librarian |o--o{ Reservation : "обробляє"
