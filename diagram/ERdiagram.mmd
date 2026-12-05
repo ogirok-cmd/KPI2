@@ -19,7 +19,7 @@ erDiagram
         UUIDv7 librarian_id PK
         UUIDv7 user_id FK
         string employee_code UK
-        string department
+        string department "optional"
     }
 
     Book {
@@ -29,13 +29,13 @@ erDiagram
         int publication_year
         int total_copies
         int available_copies
-        string description
+        string description "optional"
     }
 
     Author {
         UUIDv7 author_id PK
         string full_name
-        string country
+        string country "optional"
     }
 
     Genre {
@@ -47,11 +47,11 @@ erDiagram
         UUIDv7 reservation_id PK
         UUIDv7 reader_id FK
         UUIDv7 book_id FK
-        UUIDv7 librarian_id FK
+        UUIDv7 librarian_id FK "optional"
         string status
         timestamp reserved_at
         timestamp due_date
-        timestamp returned_at
+        timestamp returned_at "optional"
     }
 
     User ||--o| Reader : "має профіль"
